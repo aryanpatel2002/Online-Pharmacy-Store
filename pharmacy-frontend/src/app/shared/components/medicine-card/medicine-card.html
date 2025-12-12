@@ -1,0 +1,46 @@
+<div class="medicine-card">
+  <div class="card-content">
+    <div class="stock-badge" *ngIf="medicine.stock !== undefined">
+      <span *ngIf="medicine.stock > 0" class="in-stock">In Stock</span>
+      <span *ngIf="medicine.stock === 0" class="out-of-stock">Out of Stock</span>
+    </div>
+    <h3 class="medicine-name">{{ medicine.name }}</h3>
+    <p class="medicine-description">{{ medicine.description || 'No description available' }}</p>
+    
+    <div class="card-footer">
+      <div class="price-section">
+        <span class="price">₹{{ medicine.price | number:'1.2-2' }}</span>
+        <span class="price-label">per unit</span>
+      </div>
+      
+      <div *ngIf="quantity === 0; else quantityCounter">
+        <button 
+          class="btn btn-primary add-to-cart-btn"
+          (click)="addToCart()"
+          [disabled]="medicine.stock === 0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M3 3H5L5.4 5M7 13H17L21 5H5.4M7 13L5.4 5M7 13L4.7 15.3C4.3 15.7 4.6 16.5 5.1 16.5H17M17 13V17C17 18.1 17.9 19 19 19S21 18.1 21 17V13M9 19.5C9.8 19.5 10.5 20.2 10.5 21S9.8 22.5 9 22.5 7.5 21.8 7.5 21 8.2 19.5 9 19.5ZM20 19.5C20.8 19.5 21.5 20.2 21.5 21S20.8 22.5 20 22.5 18.5 21.8 18.5 21 19.2 19.5 20 19.5Z" stroke="currentColor" stroke-width="2" fill="none"/>
+          </svg>
+          {{ medicine.stock === 0 ? 'Out of Stock' : 'Add to Cart' }}
+        </button>
+      </div>
+      
+      <ng-template #quantityCounter>
+        <div class="quantity-controls">
+          <button class="quantity-btn decrease" (click)="decreaseQuantity()">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+              <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </button>
+          <span class="quantity-display">{{ quantity }}</span>
+          <button class="quantity-btn increase" (click)="increaseQuantity()">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+              <line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="2"/>
+              <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </button>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>

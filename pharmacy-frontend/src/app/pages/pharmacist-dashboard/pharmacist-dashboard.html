@@ -1,0 +1,147 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h1>Pharmacist Dashboard</h1>
+    <p>Manage customer prescriptions and orders</p>
+  </div>
+
+  <div *ngIf="loading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading customer data...</p>
+  </div>
+
+  <div *ngIf="!loading" class="users-section">
+    <div class="section-header">
+      <h2>Customer Management</h2>
+      <span class="user-count">{{ users.length }} customers</span>
+    </div>
+
+    <div *ngIf="users.length > 0" class="users-grid">
+      <div class="user-card" *ngFor="let user of users">
+        <div class="user-header">
+          <div class="user-info">
+            <div class="user-avatar">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" stroke-width="2"/>
+                <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="user-details">
+              <h3>{{ user.userName }}</h3>
+              <p>{{ user.email }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="user-content">
+          <!-- Prescriptions Section -->
+          <div class="prescriptions-section" *ngIf="user.prescriptions.length > 0">
+            <h4>Prescriptions ({{ user.prescriptions.length }})</h4>
+            <div class="prescription-list">
+              <div class="prescription-item" *ngFor="let prescription of user.prescriptions">
+                <div class="prescription-info">
+                  <span class="prescription-id">#{{ prescription.id }}</span>
+                  <span class="prescription-file">{{ prescription.originalFileName || 'prescription.pdf' }}</span>
+                  <span class="prescription-date">{{ prescription.uploadedAt | date:'MMM dd, yyyy' }}</span>
+                </div>
+                <div class="prescription-actions">
+                  <button class="btn btn-secondary btn-sm" (click)="viewPrescription(prescription)">View File</button>
+                  <span class="status" [class]="'status-' + prescription.status.toLowerCase()">{{ prescription.status }}</span>
+                  <button 
+                    *ngIf="prescription.status === 'Pending'" 
+                    class="btn btn-primary btn-sm"
+                    (click)="verifyPrescription(user.id, prescription.id)">
+                    Verify
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Orders Section -->
+          <div class="orders-section" *ngIf="user.orders && user.orders.length > 0">
+            <h4>Orders ({{ user.orders.length }})</h4>
+            <div class="order-list">
+              <div class="order-item" *ngFor="let order of user.orders">
+                <div class="order-header">
+                  <div class="order-id">
+                    <span class="label">Order</span>
+                    <span class="value">#{{ order.id }}</span>
+                  </div>
+                  <div class="order-status" [class]="'status-' + (order.status === 'Pending' ? 'placed' : (order.status || 'placed')).toLowerCase()">
+                    {{ order.status === 'Pending' ? 'Order Placed' : (order.status || 'Order Placed') }}
+                  </div>
+                </div>
+                
+                <div class="order-details">
+                  <div class="detail-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2"/>
+                      <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2"/>
+                      <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2"/>
+                      <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <span>{{ order.orderDate | date:'MMM dd, yyyy' }}</span>
+                  </div>
+                  
+                  <div class="detail-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                      <line x1="12" y1="1" x2="12" y2="23" stroke="currentColor" stroke-width="2"/>
+                      <path d="M17 5H9.5C7.01472 5 5 7.01472 5 9.5C5 11.9853 7.01472 14 9.5 14H14.5C16.9853 14 19 16.0147 19 18.5C19 20.9853 16.9853 23 14.5 23H6" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <span class="amount">₹{{ order.totalAmount | number:'1.2-2' }}</span>
+                  </div>
+                </div>
+
+                <div class="order-medicines" *ngIf="order.items && order.items.length > 0 && expandedOrders.has(order.id)">
+                  <h4 class="medicines-title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                      <path d="M4.5 12.75L6 11.25L10.5 15.75L18 8.25L19.5 9.75L10.5 18.75L4.5 12.75Z" fill="currentColor"/>
+                    </svg>
+                    Medicines Ordered
+                  </h4>
+                  <div class="medicines-list">
+                    <div class="medicine-item" *ngFor="let item of order.items">
+                      <div class="medicine-info">
+                        <span class="medicine-name">{{ item.medicine?.name || 'Medicine #' + item.medicineId }}</span>
+                        <span class="medicine-quantity">Qty: {{ item.quantity }}</span>
+                      </div>
+                      <span class="medicine-price">₹{{ (item.price * item.quantity) | number:'1.2-2' }}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <button class="view-order-btn" *ngIf="order.items && order.items.length > 0" 
+                        (click)="toggleOrderDetails(order.id)" 
+                        [class.expanded]="expandedOrders.has(order.id)">
+                  <span>{{ expandedOrders.has(order.id) ? 'Hide' : 'View' }} Details</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" 
+                       [style.transform]="expandedOrders.has(order.id) ? 'rotate(180deg)' : 'rotate(0deg)'">
+                    <polyline points="6,9 12,15 18,9" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div *ngIf="user.prescriptions.length === 0 && (!user.orders || user.orders.length === 0)" class="empty-user-data">
+            <p>No prescriptions or orders found for this customer.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="users.length === 0" class="empty-state">
+      <div class="empty-icon">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none">
+          <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="currentColor" stroke-width="2"/>
+          <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+          <path d="M23 21V19C23 18.1326 22.7473 17.3235 22.2963 16.6652" stroke="currentColor" stroke-width="2"/>
+          <path d="M16 3.13C16.8604 3.35031 17.623 3.85071 18.1676 4.55232C18.7122 5.25392 19.0078 6.11683 19.0078 7.005C19.0078 7.89317 18.7122 8.75608 18.1676 9.45768C17.623 10.1593 16.8604 10.6597 16 10.88" stroke="currentColor" stroke-width="2"/>
+        </svg>
+      </div>
+      <h3>No customers found</h3>
+      <p>Customers with prescriptions or orders will appear here</p>
+    </div>
+  </div>
+</div>

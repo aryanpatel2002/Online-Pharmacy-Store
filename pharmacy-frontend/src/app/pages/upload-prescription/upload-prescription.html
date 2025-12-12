@@ -1,0 +1,22 @@
+<div class="upload-container">
+  <h2>Upload Your Prescription</h2>                                    
+  <div class="file-upload-wrapper">
+    <input type="file" id="file-input" (change)="onFileChange($event)" accept="image/*,application/pdf" hidden/>
+    <label for="file-input" class="file-upload-btn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M21 15V19C21 20.1 20.1 21 19 21H5C3.9 21 3 20.1 3 19V15" stroke="currentColor" stroke-width="2" fill="none"/>
+        <polyline points="7,10 12,15 17,10" stroke="currentColor" stroke-width="2" fill="none"/>
+        <line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      {{ selected ? selected.name : 'Choose File' }}
+    </label>
+  </div>
+
+  <button class="upload-btn" [disabled]="uploading || !selected" (click)="upload()">
+    <span *ngIf="!uploading">Upload Prescription</span>
+    <span *ngIf="uploading" class="uploading">
+      <div class="spinner"></div>
+      Uploading...
+    </span>
+  </button>
+</div>

@@ -1,0 +1,194 @@
+/* === Admin Container: Modern Card Look === */
+.admin-container {
+  padding: 2.5rem 2rem; /* Increased padding */
+  background: #ffffff; /* Pure white background for a clean look */
+  max-width: 1400px;
+  margin: 2rem auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); /* Soft, subtle shadow */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* === Headings === */
+h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #343a40; /* Dark professional text */
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+h3 {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #007bff; /* Primary color for section titles */
+  border-bottom: 2px solid #e9ecef;
+  padding-bottom: 0.5rem;
+}
+
+/* === Table Styling: Clean and Structured === */
+table {
+  width: 100%;
+  border-collapse: separate; /* Use separate for rounded corners/spacing */
+  border-spacing: 0;
+  margin-bottom: 2rem;
+  background: white;
+  border-radius: 8px; /* Slightly rounded table edges */
+  overflow: hidden; /* Ensures borders/shadows clip correctly */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+th, td {
+  padding: 1.2rem 1rem; /* More vertical padding for better spacing */
+  text-align: left;
+}
+
+th {
+  background: #f1f5f9; /* Lighter, cooler background for headers */
+  color: #344767;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+tr:nth-child(even) {
+  background-color: #fcfcfc; /* Subtle striping for readability */
+}
+
+tr:hover {
+    background-color: #e9f5ff; /* Highlight row on hover (blue tint) */
+    transition: background-color 0.3s ease;
+}
+
+td {
+    color: #495057;
+    border-bottom: 1px solid #e9ecef; /* Lighter divider */
+    font-size: 0.95rem;
+}
+/* Remove bottom border from the last row */
+tr:last-child td {
+  border-bottom: none; 
+}
+
+
+/* === Form Elements === */
+select {
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  background-color: white;
+  transition: border-color 0.2s;
+  min-width: 120px;
+}
+
+select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+/* === Action Buttons === */
+button {
+  background: #007bff; /* Use primary blue for main actions */
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.2);
+}
+
+button:hover {
+  background: #0056b3; /* Darker blue on hover */
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+/* Specific button for "Approve/Confirm" (if applicable) */
+.btn-success {
+    background: #28a745;
+    box-shadow: 0 2px 8px rgba(40, 167, 69, 0.2);
+}
+.btn-success:hover {
+    background: #1e7e34;
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+/* Delete button styling */
+.delete-btn {
+    background: #dc3545;
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.2);
+}
+.delete-btn:hover {
+    background: #c82333;
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+/* Add pharmacist form */
+.add-pharmacist-form {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    border: 1px solid #e9ecef;
+}
+
+.add-pharmacist-form h4 {
+    margin: 0 0 1rem 0;
+    color: #495057;
+    font-size: 1.1rem;
+}
+
+.add-pharmacist-form form {
+    display: flex;
+    gap: 1rem;
+    align-items: end;
+    flex-wrap: wrap;
+}
+
+.add-pharmacist-form input {
+    padding: 0.6rem;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    min-width: 150px;
+    flex: 1;
+}
+
+.add-pharmacist-form input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+.add-pharmacist-form button {
+    white-space: nowrap;
+}
+
+/* Verified badge */
+.verified-badge {
+    background: #28a745;
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* === Empty State === */
+.empty {
+  text-align: center;
+  color: #777;
+  padding: 3rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  font-style: italic;
+  margin-top: 1rem;
+}
